@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackhole for Mac</title>
+<meta name="description" content="A free Mac app that pulls everything that inspires you into one place: save, organize, search and build moodboards.">
+<meta property="og:title" content="Blackhole for Mac">
+<meta property="og:description" content="Everything that inspires you, pulled into one place. Free for Mac.">
+<meta property="og:image" content="https://paradoxstudiosoftware.github.io/Blackhole/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="font/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem("lingua"); } catch (e) {}
+  root.lang = saved === "it" ? "it" : "en";
+  document.addEventListener("DOMContentLoaded", function () {
+    var b = document.querySelectorAll("[data-set]");
+    function mark() { b.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.set === root.lang); }); }
+    b.forEach(function (x) { x.addEventListener("click", function () {
+      root.lang = x.dataset.set; try { localStorage.setItem("lingua", root.lang); } catch (e) {}
+      mark(); document.dispatchEvent(new Event("lingua")); }); });
+    mark();
+  });
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="#story"><img src="img/icon.png" alt="" width="30" height="30"><b>Blackhole</b></a>
+  <nav><a href="#sources"><span data-l="en">Sources</span><span data-l="it">Fonti</span></a><a href="#ai">AI</a><a href="#install"><span data-l="en">Install</span><span data-l="it">Installazione</span></a><a href="#faq"><span data-l="en">Questions</span><span data-l="it">Domande</span></a></nav>
+  <div class="langs"><button data-set="en" aria-label="English">EN</button><button data-set="it" aria-label="Italiano">IT</button></div>
+  <a class="get sm" href="https://github.com/paradoxstudiosoftware/Blackhole/releases/latest/download/Blackhole.dmg"><span data-l="en">Download</span><span data-l="it">Scarica</span></a>
+</div></header>
+<main>
+<div id="story">
+  <div class="stage"><canvas id="scene" aria-hidden="true"></canvas></div>
+  <section class="step hero"><div class="say">
+    <h1><span data-l="en">Everything that inspires you, pulled into one place.</span><span data-l="it">Tutto quello che ti ispira, attirato in un unico posto.</span></h1>
+    <p><span data-l="en">Blackhole is a Mac app for saving references, finding them again and turning them into moodboards.</span><span data-l="it">Blackhole è un'app per Mac che salva le reference, te le fa ritrovare e le trasforma in moodboard.</span></p>
+    <a class="get" href="https://github.com/paradoxstudiosoftware/Blackhole/releases/latest/download/Blackhole.dmg"><span data-l="en">Download for Mac</span><span data-l="it">Scarica per Mac</span></a>
+    <small><span data-l="en">Free. macOS 14 or later.</span><span data-l="it">Gratis. Da macOS 14 in poi.</span></small>
+  </div></section>
+  <section class="step"><div class="say"><h2><span data-l="en">Save it the moment you see it.</span><span data-l="it">Salvala appena la vedi.</span></h2><p><span data-l="en">Hover an image in your browser and click. Or drag it in, paste it, take a screenshot, drop a link. It lands in Blackhole with its source.</span><span data-l="it">Passa su un'immagine nel browser e fai clic. Oppure trascinala, incollala, fai uno screenshot o inserisci un link. Arriva in Blackhole con la sua fonte.</span></p></div></section><section class="step"><div class="say"><h2><span data-l="en">Orbit holds everything.</span><span data-l="it">In Orbita c'è tutto.</span></h2><p><span data-l="en">Every image, video and post in one wall. Blackhole reads colors, subjects and text on its own, so nothing needs tagging by hand.</span><span data-l="it">Ogni immagine, video e post in un'unica parete. Blackhole riconosce da sola colori, soggetti e testi, quindi non devi etichettare niente a mano.</span></p></div></section><section class="step"><div class="say"><h2><span data-l="en">Galaxies keep things together.</span><span data-l="it">Le Galassie tengono insieme.</span></h2><p><span data-l="en">Group references by project, client or mood. Your Cosmos clusters and Pinterest boards become galaxies too, and stay in sync.</span><span data-l="it">Raggruppa le reference per progetto, cliente o atmosfera. Anche i cluster di Cosmos e le bacheche di Pinterest diventano galassie e restano aggiornati.</span></p></div></section><section class="step"><div class="say"><h2><span data-l="en">Horizons are where ideas meet.</span><span data-l="it">Negli Orizzonti le idee si incontrano.</span></h2><p><span data-l="en">An endless canvas for moodboards. Images snap into place, with notes, frames, arrows and palettes taken straight from your photos.</span><span data-l="it">Una tela infinita per le moodboard. Le immagini si allineano da sole, con note, cornici, frecce e palette prese dalle tue foto.</span></p></div></section><section class="step"><div class="say"><h2><span data-l="en">Search the way you'd say it.</span><span data-l="it">Cerca come lo diresti.</span></h2><p><span data-l="en">Look for words, colors, or a feeling. Mood search is a free add-on that understands whole sentences and runs on your Mac. It needs macOS 15.</span><span data-l="it">Cerca parole, colori o una sensazione. La ricerca per atmosfera è un componente gratuito che capisce frasi intere e lavora sul tuo Mac. Richiede macOS 15.</span></p></div></section><section class="step"><div class="say"><h2><span data-l="en">Show it full screen.</span><span data-l="it">Mostrala a tutto schermo.</span></h2><p><span data-l="en">Ten ways to present a board, from clean slides to a flight through your images. Or export it as a PDF.</span><span data-l="it">Dieci modi per presentare una moodboard, dalle slide pulite a un volo tra le immagini. Oppure esportala in PDF.</span></p></div></section>
+</div>
+
+<section class="w pair" id="sources">
+  <div><h2><span data-l="en">Bring what you've already saved</span><span data-l="it">Porta dentro quello che hai già salvato</span></h2>
+  <p><span data-l="en">Years of boards don't have to stay scattered. Choose what to import and Blackhole keeps it up to date.</span><span data-l="it">Anni di bacheche non devono restare sparsi. Scegli cosa importare e Blackhole lo tiene aggiornato.</span></p></div>
+  <dl><div><dt><span data-l="en">Cosmos</span><span data-l="it">Cosmos</span></dt><dd><span data-l="en">Clusters, kept in sync</span><span data-l="it">Cluster, sempre aggiornati</span></dd></div><div><dt><span data-l="en">Pinterest</span><span data-l="it">Pinterest</span></dt><dd><span data-l="en">Boards, kept in sync</span><span data-l="it">Bacheche, sempre aggiornate</span></dd></div><div><dt><span data-l="en">Instagram</span><span data-l="it">Instagram</span></dt><dd><span data-l="en">Saved posts you pick, with carousels and video</span><span data-l="it">I post salvati che scegli, con caroselli e video</span></dd></div><div><dt><span data-l="en">X and any website</span><span data-l="it">X e qualsiasi sito</span></dt><dd><span data-l="en">Images, posts and whole pages</span><span data-l="it">Immagini, post e pagine intere</span></dd></div><div><dt><span data-l="en">Your Mac</span><span data-l="it">Il tuo Mac</span></dt><dd><span data-l="en">Files, screenshots, clipboard, links</span><span data-l="it">File, screenshot, appunti, link</span></dd></div></dl>
+</section>
+
+<section class="band" id="ai"><div class="w">
+  <div class="head"><h2><span data-l="en">Turn a photo into a prompt</span><span data-l="it">Trasforma una foto in un prompt</span></h2>
+  <p><span data-l="en">Blackhole describes an image so you can recreate its look in an image generator, as text or JSON. You choose who does the looking.</span><span data-l="it">Blackhole descrive un'immagine per ricrearne lo stile in un generatore, come testo o JSON. Scegli tu chi la guarda.</span></p></div>
+  <div class="prompt"><img src="img/t01.jpg" alt="Profile portrait of a person with a chrome ear cuff on a dark red background" width="520" height="693" loading="lazy">
+  <pre tabindex="0"><code>{
+  <i>"subject"</i>: "profile portrait, chrome ear cuff",
+  <i>"composition"</i>: "waist up, facing right",
+  <i>"camera"</i>: { <i>"shot"</i>: "medium", <i>"lens"</i>: "85mm" },
+  <i>"lighting"</i>: "hard key from the right, deep shadows",
+  <i>"color_palette"</i>: ["#3D1116", "#0E0C0D", "#C98F63"],
+  <i>"mood"</i>: "composed, sculptural",
+  <i>"style"</i>: "editorial beauty"
+}</code></pre></div>
+  <div class="three">
+    <article><h3>Apple</h3><p><span data-l="en">Already on your Mac, free and offline. Good for a quick, general prompt.</span><span data-l="it">Già sul tuo Mac, gratis e offline. Va bene per un prompt veloce e generico.</span></p></article>
+    <article><h3>Claude <span data-l="en">or</span><span data-l="it">o</span> ChatGPT</h3><p><span data-l="en">Connect your own API key for the finest detail. You pay your provider directly.</span><span data-l="it">Collega la tua chiave API per il massimo dettaglio. Paghi direttamente il fornitore.</span></p></article>
+    <article><h3>Qwen</h3><p><span data-l="en">A free model that runs on Apple silicon Macs. It's an optional 5.6 GB download, and you can remove it any time.</span><span data-l="it">Un modello gratuito che gira sui Mac con chip Apple. È un download facoltativo da 5,6 GB, e lo rimuovi quando vuoi.</span></p></article>
+  </div>
+</div></section>
+
+<section class="w pair" id="download">
+  <div><h2><span data-l="en">Get Blackhole</span><span data-l="it">Scarica Blackhole</span></h2>
+  <p><span data-l="en">One file. Open it and drag the app into Applications.</span><span data-l="it">Un solo file. Aprilo e trascina l'app in Applicazioni.</span></p>
+  <a class="get" href="https://github.com/paradoxstudiosoftware/Blackhole/releases/latest/download/Blackhole.dmg"><span data-l="en">Download for Mac</span><span data-l="it">Scarica per Mac</span></a></div>
+  <dl><div><dt><span data-l="en">Price</span><span data-l="it">Prezzo</span></dt><dd><span data-l="en">Free</span><span data-l="it">Gratis</span></dd></div><div><dt><span data-l="en">Version</span><span data-l="it">Versione</span></dt><dd><span data-l="en">1.0</span><span data-l="it">1.0</span></dd></div><div><dt><span data-l="en">Requires</span><span data-l="it">Richiede</span></dt><dd><span data-l="en">macOS 14 or later</span><span data-l="it">macOS 14 o successivo</span></dd></div><div><dt><span data-l="en">Mac</span><span data-l="it">Mac</span></dt><dd><span data-l="en">Apple silicon and Intel</span><span data-l="it">Chip Apple e Intel</span></dd></div><div><dt><span data-l="en">Languages</span><span data-l="it">Lingue</span></dt><dd><span data-l="en">English, Italian, French, Spanish, German</span><span data-l="it">Italiano, inglese, francese, spagnolo, tedesco</span></dd></div></dl>
+</section>
+
+<section class="w" id="install">
+  <h2><span data-l="en">Opening it the first time</span><span data-l="it">Aprirla la prima volta</span></h2>
+  <ol>
+    <li><span data-l="en">Open the file you downloaded and drag Blackhole into Applications.</span><span data-l="it">Apri il file scaricato e trascina Blackhole in Applicazioni.</span></li>
+    <li><span data-l="en">Open Blackhole. macOS says it can't verify it: close the message.</span><span data-l="it">Apri Blackhole. macOS dice che non può verificarla: chiudi il messaggio.</span></li>
+    <li><span data-l="en">Go to System Settings, Privacy &amp; Security, scroll down and choose Open Anyway.</span><span data-l="it">Vai in Impostazioni di Sistema, Privacy e sicurezza, scorri in basso e scegli Apri comunque.</span></li>
+    <li><span data-l="en">Confirm with your password. From then on it opens like any other app.</span><span data-l="it">Conferma con la tua password. Da quel momento si apre come tutte le altre.</span></li>
+  </ol>
+</section>
+
+<section class="w pair" id="faq"><h2><span data-l="en">Questions</span><span data-l="it">Domande</span></h2><div><details><summary><span data-l="en">Is it really free?</span><span data-l="it">È davvero gratis?</span></summary><p><span data-l="en">Yes. No account, no trial, no ads.</span><span data-l="it">Sì. Niente account, niente prova a tempo, niente pubblicità.</span></p></details><details><summary><span data-l="en">Where do my images live?</span><span data-l="it">Dove stanno le mie immagini?</span></summary><p><span data-l="en">In a folder on your Mac, or in your iCloud Drive if you choose it. Nothing is sent to us. Images saved from the web are kept as sharp previews that work offline, and the original opens when you're online. Files you add yourself are never touched.</span><span data-l="it">In una cartella sul tuo Mac, o nel tuo iCloud Drive se lo scegli. A noi non arriva niente. Le immagini salvate dal web restano come anteprime nitide che si vedono anche offline, e l'originale si apre quando sei online. I file che aggiungi tu non vengono mai toccati.</span></p></details><details><summary><span data-l="en">Can I work with someone else?</span><span data-l="it">Posso lavorarci con un'altra persona?</span></summary><p><span data-l="en">Yes. Share the library folder through iCloud Drive, or send a single board as a .blackhole file that opens with a double click.</span><span data-l="it">Sì. Condividi la cartella della libreria con iCloud Drive, oppure manda una sola moodboard come file .blackhole, che si apre con un doppio clic.</span></p></details><details><summary><span data-l="en">Which browsers does the extension support?</span><span data-l="it">Con quali browser funziona l'estensione?</span></summary><p><span data-l="en">Chrome, Arc, Brave, Edge, Vivaldi and Safari. It comes with the app, in Settings, Browser. Safari asks you to allow unsigned extensions again each time you restart it.</span><span data-l="it">Chrome, Arc, Brave, Edge, Vivaldi e Safari. È dentro l'app, in Impostazioni, Browser. Safari chiede di riattivare le estensioni non firmate ogni volta che lo riavvii.</span></p></details><details><summary><span data-l="en">How do updates work?</span><span data-l="it">Come funzionano gli aggiornamenti?</span></summary><p><span data-l="en">Blackhole checks for new versions and installs them when you say so. Every update is signed, and one that doesn't match is refused.</span><span data-l="it">Blackhole controlla se ci sono versioni nuove e le installa quando lo decidi tu. Ogni aggiornamento è firmato, e se la firma non corrisponde viene rifiutato.</span></p></details><details><summary><span data-l="en">Why does macOS warn me the first time?</span><span data-l="it">Perché macOS mi avvisa la prima volta?</span></summary><p><span data-l="en">Because the app isn't registered with Apple's paid developer program. The steps above open it, and you only do it once.</span><span data-l="it">Perché l'app non è registrata nel programma sviluppatori a pagamento di Apple. I passaggi qui sopra servono ad aprirla, e si fanno una volta sola.</span></p></details></div></section>
+</main>
+<footer><div class="w"><span class="brand"><img src="img/icon.png" alt="" width="30" height="30" loading="lazy"><b>Blackhole</b></span>
+<p><span data-l="en">Made by</span><span data-l="it">Realizzata da</span> <a href="https://www.paradoxstudio.it">Paradox Studio</a></p>
+<p><a href="https://github.com/paradoxstudiosoftware/Blackhole/releases"><span data-l="en">All versions</span><span data-l="it">Tutte le versioni</span></a></p></div></footer>
+<script src="scene.js"></script>
+</body>
+</html>
